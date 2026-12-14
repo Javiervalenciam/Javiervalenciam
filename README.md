@@ -13,7 +13,17 @@ Desarrollo software para quienes asesoran a personas en trámites pensionales en
 
 ## Actividad en GitHub
 
+<p align="center">
+  <a href="https://github.com/Javiervalenciam?tab=overview"><img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=Javiervalenciam&amp;theme=github_dark" width="366" alt="Estadísticas de GitHub · estrellas, commits, solicitudes de cambio e incidencias"></a>
+  <a href="https://github.com/Javiervalenciam?tab=repositories"><img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=Javiervalenciam&amp;theme=github_dark" width="366" alt="Lenguajes más usados por número de repositorios"></a>
+  <a href="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Javiervalenciam&amp;theme=github_dark"><img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=Javiervalenciam&amp;theme=github_dark" width="100%" alt="Evolución de las contribuciones en GitHub durante el último año"></a>
+  <a href="https://streak-stats.demolab.com?user=Javiervalenciam&amp;locale=es"><img src="https://streak-stats.demolab.com?user=Javiervalenciam&amp;hide_border=true&amp;background=0D1117&amp;ring=87FFDF&amp;fire=83D6FF&amp;currStreakLabel=87FFDF&amp;sideLabels=C9DCF4&amp;dates=B0C5DE&amp;currStreakNum=F8FCFF&amp;sideNums=F8FCFF&amp;locale=es" width="495" alt="Contribuciones históricas, racha actual y racha más larga"></a>
+</p>
+
 <img src="./assets/github-stats.svg" width="100%" alt="Calendario de contribuciones y días activos durante los últimos doce meses">
+
+<details>
+<summary>Ver métricas diarias y lenguajes por volumen de código</summary>
 
 <p align="center">
   <img src="./assets/metrics.svg" width="366" alt="Repositorios públicos, estrellas, sitios web, contribuciones históricas y rachas en días">
@@ -21,6 +31,8 @@ Desarrollo software para quienes asesoran a personas en trámites pensionales en
 </p>
 
 <sub>El calendario cubre los últimos doce meses. El total histórico y las rachas en días provienen de [GitHub Readme Streak Stats](https://streak-stats.demolab.com?user=Javiervalenciam&locale=es). Los lenguajes se ponderan por bytes de código público, sin forks.</sub>
+
+</details>
 
 ## Contacto
 

@@ -26,9 +26,9 @@ def cover():
     <path d="M507 213L525 230L558 194" fill="none" stroke="white" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
     </g>"""
     body += pane(26, 26, 157, 34)
-    body += text(105, 49, "●   COLOMBIA", 16, MINT, 700, "middle", "monospace")
-    body += text(25, 132, "Javier", 78, face="Georgia, serif")
-    body += text(24, 205, "Valencia", 78, face="Georgia, serif")
+    body += text(105, 49, "COLOMBIA", 15, MINT, 650, "middle", 2.4)
+    body += text(23, 133, "Javier", 83, weight=450, tracking=-4)
+    body += text(23, 208, "Valencia", 84, weight=700, tracking=-4)
     body += text(30, 255, "Administración ambiental", 23, MUTED)
     body += text(30, 284, "y análisis de datos", 23, MUTED)
     write("hero.svg", 640, 316, "Javier Valencia · Colombia", body)
@@ -50,12 +50,12 @@ def project(slug, title, color, icon, first, second, tags):
     body = pane(19, 19, 44, 44, 14)
     body += (f'<g fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
              f'<path transform="translate(29 29)" d="{icon}"/><path d="M327 49L341 35M327 35H341V49"/></g>')
-    body += text(75, 49, title, 21, weight=700)
+    body += text(75, 49, title, 21, weight=650, tracking=-0.8)
     body += text(20, 92, first, 16, MUTED) + text(20, 115, second, 16, MUTED)
     x = 19
     for tag in tags:
         width = 24 + len(tag)*9
-        body += pane(x, 139, width, 30, 15) + text(x+width/2, 159, tag, 14, color, 600, "middle", "monospace")
+        body += pane(x, 139, width, 30, 15) + text(x+width/2, 159, tag, 14, color, 600, "middle", 0.25)
         x += width + 8
     write(f"card-{slug}.svg", 366, 190, f"{title} · {first} {second}", body, color)
 

@@ -1,4 +1,5 @@
 """SVG primitives shared by the profile and the scheduled GitHub charts."""
+from base64 import b64encode
 from html import escape
 from pathlib import Path
 
@@ -7,8 +8,9 @@ MINT, SKY, IRIS, ROSE = "#87ffdf", "#83d6ff", "#c7baff", "#ffbfb7"
 WHITE, MUTED = "#f8fcff", "#c9dcf4"
 
 
-def text(x, y, value, size, color=WHITE, weight=400, anchor="start", face="Arial, sans-serif"):
-    return (f'<text x="{x}" y="{y}" fill="{color}" font-family="{face}" font-weight="{weight}" '
+def text(x, y, value, size, color=WHITE, weight=400, anchor="start", tracking=0):
+    face = "Space Grotesk" if weight >= 600 else "Manrope"
+    return (f'<text x="{x}" y="{y}" fill="{color}" font-family="{face}, Arial, sans-serif" letter-spacing="{tracking}" font-weight="{weight}" '
             f'font-size="{size}" text-anchor="{anchor}">{escape(str(value))}</text>')
 
 
@@ -20,9 +22,16 @@ def pane(x, y, w, h, r=16):
 def write(name, w, h, title, body, accent=MINT):
     inks = {WHITE: "#0c203c", MUTED: "#203855", MINT: "#00574e", SKY: "#004b80", IRIS: "#482392", ROSE: "#82243b", "#fff1ab": "#724400"}
     light = "".join(f'[fill="{c}"]{{fill:{ink}}}[stroke="{c}"]{{stroke:{ink}}}' for c, ink in inks.items())
+    fonts = ""
+    for family in ("Space Grotesk", "Manrope"):
+        if family in body:
+            path = ROOT / "fonts" / (family.lower().replace(" ", "-") + ".woff2")
+            data = b64encode(path.read_bytes()).decode()
+            fonts += f"@font-face{{font-family:'{family}';font-weight:300 800;src:url(data:font/woff2;base64,{data}) format('woff2')}}"
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
 <title>{escape(title)}</title>
 <style>
+{fonts}
 .base {{fill:#071325;fill-opacity:.74}}
 @media (prefers-color-scheme:light) {{
 .base {{fill:#edf7ff;fill-opacity:.79}}
