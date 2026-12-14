@@ -1,31 +1,17 @@
 # Mantenimiento del perfil
 
-## Estructura
+El README usa imágenes locales con texto alternativo. Las tarjetas de 366 px se acomodan según el ancho disponible. Los SVG tienen su propio fondo para que el contraste sea estable en ambos temas.
 
-```text
-README.md                         Perfil (Markdown + SVG)
-assets/                           SVG animados (sin JS ni fuentes externas)
-scripts/svgkit.py                 Paleta, tipografía, iconos y utilidades
-scripts/build_assets.py           Diseño estático: portada, áreas, proyectos, contacto, botones
-scripts/github_stats.py           Métricas y estadísticas con datos reales de la API
-data/github-stats.json            Última instantánea de datos (solo agregados)
-.github/workflows/profile-stats.yml  Regenera las estadísticas cada día
-```
+## Regenerar con Python 3.12 o posterior
 
-## Estadísticas automáticas (incluyen privados)
+- Ejecuta `python scripts/build_assets.py` para generar la portada, los proyectos y los botones. Mantén los enlaces y textos alternativos de `README.md` sincronizados con `PROJECTS`.
+- Ejecuta `python scripts/github_stats.py` sin `GH_TOKEN` para redibujar los gráficos desde `data/github-stats.json`. Con la variable definida, el script consulta las API antes de dibujar.
+- La paleta y los reflejos se comparten en `scripts/svgkit.py`. Solo se usa la biblioteca estándar.
 
-1. Crea un token *fine-grained* en GitHub → Settings → Developer settings, con acceso de solo lectura
-   a **todos tus repositorios** (permisos *Metadata* y *Contents*: Read-only).
-2. En este repositorio: Settings → Secrets and variables → Actions → **New repository secret**,
-   nombre `PROFILE_STATS_TOKEN`, valor el token.
-3. Ejecuta la acción *Actualizar estadísticas del perfil* desde la pestaña **Actions** o espera a la ejecución diaria.
+## Datos
 
-Sin el secreto, la acción termina sin cambios y el perfil conserva la última instantánea.
+[Actualizar estadísticas del perfil](https://github.com/Javiervalenciam/Javiervalenciam/actions/workflows/profile-stats.yml) se ejecuta a las 11 UTC y admite ejecución manual. Usa el token automático de Actions. Un error de consulta o validación interrumpe la publicación y deja intactos los últimos gráficos publicados.
 
-## Editar el diseño
-
-- Textos de proyectos y áreas: `PROJECTS` y `focus()` en `scripts/build_assets.py`.
-- Colores: constantes al inicio de `scripts/svgkit.py` (terracota, azul, verde).
-- Regenerar: `python scripts/build_assets.py` y `python scripts/github_stats.py`.
-- El catálogo de los 30 repositorios es Markdown en `README.md`.
-- Las animaciones usan CSS dentro de cada SVG y respetan `prefers-reduced-motion`.
+- GitHub REST proporciona repositorios públicos de la cuenta y estrellas. Los sitios web cuentan el campo homepage informado, sin comprobar despliegues. Se excluyen los forks de sitios y lenguajes. Los porcentajes se calculan por bytes.
+- GitHub GraphQL proporciona el calendario anual de contribuciones. Las filas van de domingo a sábado y el color agrupa los días activos por cuartiles.
+- GitHub Readme Streak Stats proporciona el total histórico y las rachas actual y máxima en días. El generador extrae solo los valores del SVG en español y comprueba sus etiquetas.
